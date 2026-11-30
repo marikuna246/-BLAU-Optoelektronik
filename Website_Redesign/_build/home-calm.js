@@ -208,18 +208,7 @@ function main(t, A, lang) {
   </section>
 
   <!-- AUSGEWÄHLTE PRODUKTE -->
-  <section class="c-sec c-sec--soft" aria-labelledby="picks-title">
-    <div class="wrap">
-      <div class="c-head reveal"><div><p class="c-kicker">${t.pickK}</p><h2 class="c-h2" id="picks-title">${t.pickH}</h2></div></div>
-      <div class="c-picks reveal-stagger">${t.picks.map(([slug, img, k, h, p, dl]) => `
-        <a class="c-pick" href="produkt-${slug}.html">
-          <div class="c-pick__img"><img src="${A}${img}" alt="${h}" loading="lazy"></div>
-          <small>${k}</small><h3>${h}</h3><p>${p}</p>
-          <dl>${dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-        </a>`).join("")}
-      </div>
-    </div>
-  </section>
+  <!-- "Meistgefragte Linienlaser" entfernt (weniger Inhalt auf der Startseite) -->
 
   <!-- DREI WEGE -->
   <section class="c-sec" aria-labelledby="paths-title">
