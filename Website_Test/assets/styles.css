@@ -1460,3 +1460,40 @@ html body .ss__x:hover { background: #003d74; border-color: #003d74; color: #fff
   .tabpanel:has(.ind-media) { grid-template-columns: 1.15fr 1fr; }
   .tabpanel .ind-media { aspect-ratio: auto; min-height: 480px; height: 100%; }
 }
+
+/* ---------- FAQ-Seite ---------- */
+.faq__grid { display: grid; gap: 32px; }
+@media (min-width: 960px) { .faq__grid { grid-template-columns: 240px 1fr; gap: 56px; align-items: start; } .faq__nav { position: sticky; top: calc(var(--header-h, 96px) + 24px); } }
+.faq__navh { font-family: var(--font-head); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.faq__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 960px) { .faq__nav ul { flex-direction: column; gap: 2px; } }
+.faq__nav a { display: block; padding: 8px 14px; border-radius: 999px; border: 1px solid #d9dfe4; color: #003d74; text-decoration: none; font-weight: 600; font-size: .92rem; background: #fff; }
+@media (min-width: 960px) { .faq__nav a { border: 0; border-left: 2px solid #d9dfe4; border-radius: 0; padding: 9px 14px; background: none; } }
+.faq__nav a:hover, .faq__nav a.is-active { color: #003d74; border-color: #00a6c1; background: #e6f6fa; }
+.faq__cat { scroll-margin-top: calc(var(--header-h, 96px) + 24px); margin-bottom: 44px; }
+.faq__cat h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); color: #003d74; margin: 0 0 14px; }
+.faq__item { border: 1px solid #d9dfe4; border-radius: 14px; background: #fff; margin-bottom: 10px; transition: border-color .2s, box-shadow .2s; }
+.faq__item[open] { border-color: #b9e6ee; box-shadow: 0 10px 28px -22px rgba(0, 61, 116, .5); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-family: var(--font-head); font-weight: 650; font-size: 1.02rem; color: #10171c; border-radius: 14px; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:hover { color: #003d74; }
+.faq__item summary:focus-visible { outline: 2px solid #00a6c1; outline-offset: 2px; }
+.faq__icon { flex: none; position: relative; width: 28px; height: 28px; border-radius: 50%; background: #e6f6fa; }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: #003d74; border-radius: 2px; transition: transform .25s; }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon { background: #003d74; }
+.faq__item[open] .faq__icon::before, .faq__item[open] .faq__icon::after { background: #fff; }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { padding: 0 20px 20px; color: #3d4852; line-height: 1.65; max-width: 62em; }
+.faq__a p { margin: 0; }
+.faq__a a { color: #00829a; font-weight: 600; text-underline-offset: 3px; }
+.faq__more { display: grid; gap: 20px; align-items: center; margin-top: 8px; padding: clamp(24px, 3vw, 36px); border-radius: 18px; background: #003d74; color: #fff; }
+@media (min-width: 760px) { .faq__more { grid-template-columns: 1fr auto; } }
+.faq__more h2 { color: #fff; font-size: 1.4rem; margin: 0 0 6px; }
+.faq__more p { margin: 0; color: rgba(255, 255, 255, .8); }
+.faq__more-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.faq__more .btn--ghost { --fg: #fff; --bd: rgba(255, 255, 255, .5); color: #fff; }
+.faq__more .btn--ghost:hover { --bg: #fff; --fg: #003d74; color: #003d74; }
+.faq .faq__item summary::after { content: none; display: none; } .faq .faq__item summary { position: static; padding-right: 20px; }
+@media (min-width: 1120px) and (max-width: 1319px) { .search-toggle__t { display: none !important; } html body .search-toggle { min-width: 0; width: 42px; padding: 0; justify-content: center; } .main-nav ul { gap: 2px; } .main-nav a { padding-left: 9px; padding-right: 9px; } }
+@media (min-width: 1120px) and (max-width: 1239px) { html body .main-nav a { padding-left: 6px !important; padding-right: 6px !important; font-size: .8rem !important; } html body .header-actions .btn--accent { padding-left: 12px; padding-right: 12px; } }
