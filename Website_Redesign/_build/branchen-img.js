@@ -33,7 +33,7 @@ for (const root of ROOTS) {
     const pre = lang === "en" ? "../" : "";
     for (const [id, p] of Object.entries(P)) {
       const [alt, cap] = p[lang];
-      const fig = `<figure class="media ind-media"><img src="${pre}assets/branchen/${p.img}" alt="${alt}" loading="lazy" width="${p.w}" height="${p.h}" style="object-position:${p.pos}"><span class="ind-scan" aria-hidden="true"></span><figcaption><small>${EYEBROW[lang]}</small>${cap}</figcaption></figure>`;
+      const fig = `<figure class="media ind-media"><img src="${pre}assets/branchen/${p.img}" alt="${alt}" loading="lazy" width="${p.w}" height="${p.h}" style="object-position:${p.pos}"><figcaption><small>${EYEBROW[lang]}</small>${cap}</figcaption></figure>`;
       h = h.replace(new RegExp(`(id="panel-${id}"[^>]*>\\s*)(?:<div class="media">[\\s\\S]*?</div>|<figure class="media ind-media">[\\s\\S]*?</figure>)`), `$1${fig}`);
     }
     if (h !== before) { fs.writeFileSync(file, h); n++; }

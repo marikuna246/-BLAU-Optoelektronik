@@ -1455,11 +1455,7 @@ html body .ss__x:hover { background: #003d74; border-color: #003d74; color: #fff
 .ind-media figcaption { position: absolute; left: clamp(16px, 2.4vw, 28px); right: 16px; bottom: clamp(14px, 2.2vw, 24px); z-index: 2; color: #fff; font-family: var(--font-head); font-weight: 650; font-size: clamp(1rem, .9rem + .4vw, 1.2rem); line-height: 1.3; text-shadow: 0 1px 12px rgba(0, 20, 40, .5); }
 .ind-media figcaption small { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-family: var(--font-body, inherit); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #7fe6ee; }
 .ind-media figcaption small::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: #00cdda; box-shadow: 0 0 10px #00cdda; }
-.ind-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, rgba(0, 205, 218, 0), #00cdda 30%, #c9fbff 50%, #00cdda 70%, rgba(0, 205, 218, 0)); box-shadow: 0 0 14px 2px rgba(0, 205, 218, .7); }
-.tabpanel:not([hidden]) .ind-scan { animation: ind-scan 1.8s cubic-bezier(.45,0,.25,1) .15s both; }
 @keyframes ind-zoom { from { transform: scale(1.1); } to { transform: scale(1.01); } }
-@keyframes ind-scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 @media (min-width: 900px) {
   .tabpanel:has(.ind-media) { grid-template-columns: 1.15fr 1fr; }
   .tabpanel .ind-media { aspect-ratio: auto; min-height: 480px; height: 100%; }
