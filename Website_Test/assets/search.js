@@ -4,8 +4,8 @@
   var EN = document.documentElement.lang === "en";
   var BASE = EN ? "../" : "";
   var T = EN
-    ? { ph: "Search products, topics, datasheets …", close: "Close", none: "No results for", hint: "Try e.g. “MVnano”, “Powell”, “660 nm” or “laser class”.", finder: "Search in product finder", types: { p: "Product", s: "Page", a: "Section", d: "Download", h: "Home" }, sug: ["MVnano", "Powell lens", "Laser class", "Datasheet", "Configurator"] , label: "Website search" }
-    : { ph: "Produkte, Themen, Datenblätter suchen …", close: "Schließen", none: "Keine Treffer für", hint: "Versuchen Sie z. B. „MVnano“, „Powell“, „660 nm“ oder „Laserklasse“.", finder: "Im Produktfinder suchen", types: { p: "Produkt", s: "Seite", a: "Abschnitt", d: "Download", h: "Start" }, sug: ["MVnano", "Powell-Linse", "Laserklasse", "Datenblatt", "Konfigurator"], label: "Website-Suche" };
+    ? { ph: "Search products, topics, datasheets …", close: "Close", none: "No results for", hint: "Try e.g. “MVnano”, “Powell”, “660 nm” or “laser class”.", all: "View all products", types: { p: "Product", s: "Page", a: "Section", d: "Download", h: "Home" }, sug: ["MVnano", "Powell lens", "Laser class", "Datasheet", "Configurator"] , label: "Website search" }
+    : { ph: "Produkte, Themen, Datenblätter suchen …", close: "Schließen", none: "Keine Treffer für", hint: "Versuchen Sie z. B. „MVnano“, „Powell“, „660 nm“ oder „Laserklasse“.", all: "Alle Produkte ansehen", types: { p: "Produkt", s: "Seite", a: "Abschnitt", d: "Download", h: "Start" }, sug: ["MVnano", "Powell-Linse", "Laserklasse", "Datenblatt", "Konfigurator"], label: "Website-Suche" };
   var data = null, dlg, input, list, sel = -1, items = [], lastFocus;
 
   function norm(s) {
@@ -102,7 +102,7 @@
       items = []; return;
     }
     var r = search(q);
-    var finder = '<li class="ss__more"><a href="produkte.html?q=' + encodeURIComponent(q) + '#produktfinder">' + esc(T.finder) + ": „" + esc(q) + "“ →</a></li>";
+    var finder = '<li class="ss__more"><a href="produkte.html#alle-produkte">' + esc(T.all) + " →</a></li>";
     if (!r.length) {
       list.innerHTML = '<li class="ss__none"><b>' + esc(T.none) + " „" + esc(q) + "“</b><span>" + esc(T.hint) + "</span></li>" + finder;
     } else {
@@ -139,6 +139,12 @@
   }
 
   document.addEventListener("click", function (e) { if (e.target.closest(".search-toggle")) { e.preventDefault(); open(); } });
+  // Suchkreis auf der Startseite: Eingabe direkt in der Website-Suche anzeigen
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest("form.c-search__form"); if (!f) return;
+    e.preventDefault(); var v = (f.querySelector('input[name="q"]') || {}).value || "";
+    if (!dlg) build(); open(); input.value = v.trim(); load(run);
+  });
   document.addEventListener("keydown", function (e) {
     if (dlg && !dlg.hidden) return;
     var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));

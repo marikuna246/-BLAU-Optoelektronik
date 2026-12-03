@@ -23,7 +23,7 @@ const T = {
       ]],
       ["produkte", "Produkte & Technologie", [
         ["Was ist der Unterschied zwischen MVpulse und herkömmlichen Machine-Vision-Lasern?", 'Der <a href="produkt-mvpulse.html">MVpulse</a> kombiniert zwei wichtige Kriterien: hohe Ausgangsleistung bis 100 mW und gleichzeitig Augensicherheit nach Laserklasse 2. Durch gepulste Lasertechnologie erreicht er hohe Spitzenleistungen bei Einhaltung der Augensicherheitsgrenzwerte.'],
-        ["Welche Wellenlängen bieten Sie an?", 'Je nach Modul von 405 nm (violett) bis 850 nm (infrarot) – beim MVnano zum Beispiel 405, 450, 520, 640, 660, 685, 785, 830 und 850 nm. Welche Wellenlängen es für welches Modul gibt, zeigen der <a href="produkte.html#produktfinder">Produktfinder</a> und der <a href="konfigurator.html">Konfigurator</a>.'],
+        ["Welche Wellenlängen bieten Sie an?", 'Je nach Modul von 405 nm (violett) bis 850 nm (infrarot) – beim MVnano zum Beispiel 405, 450, 520, 640, 660, 685, 785, 830 und 850 nm. Welche Wellenlängen es für welches Modul gibt, zeigen die <a href="produkte.html">Produktseiten</a> und der <a href="konfigurator.html">Konfigurator</a>.'],
         ["Was sind Powell-Linsen und wofür werden sie verwendet?", 'Powell-Linsen sind asphärische Speziallinsen, die einen Laserstrahl in eine Linie mit gleichmäßiger Intensitätsverteilung umwandeln. Sie werden in Linienlasern, Barcode-Scannern und 3D-Scanning-Systemen eingesetzt. Wir fertigen sie seit 2019 selbst – mehr bei den <a href="produkt-powell-linsen.html">Powell-Linsen</a>.'],
         ["Können Ihre Laser im Dauerbetrieb eingesetzt werden?", "Ja, unsere Lasermodule sind für den industriellen Dauerbetrieb ausgelegt. Hochwertige Komponenten sorgen für Langzeitstabilität und konstante Leistung."],
       ]],
@@ -62,7 +62,7 @@ const T = {
       ]],
       ["products", "Products & technology", [
         ["What differentiates MVpulse from conventional machine vision lasers?", 'The <a href="produkt-mvpulse.html">MVpulse</a> combines two crucial criteria: high output power up to 100 mW and laser class 2 eye safety. Pulsed laser technology delivers high peak power while staying within eye-safety limits.'],
-        ["Which wavelengths do you offer?", 'Depending on the module from 405 nm (violet) to 850 nm (infrared) – for the MVnano, for example, 405, 450, 520, 640, 660, 685, 785, 830 and 850 nm. The <a href="produkte.html#produktfinder">product finder</a> and the <a href="konfigurator.html">configurator</a> show which wavelengths are available for each module.'],
+        ["Which wavelengths do you offer?", 'Depending on the module from 405 nm (violet) to 850 nm (infrared) – for the MVnano, for example, 405, 450, 520, 640, 660, 685, 785, 830 and 850 nm. The <a href="produkte.html">product pages</a> and the <a href="konfigurator.html">configurator</a> show which wavelengths are available for each module.'],
         ["What are Powell lenses used for?", 'Powell lenses are aspheric specialty lenses that transform a laser beam into a line with uniform intensity. They are used in line lasers, barcode scanners and 3D scanning systems. We have produced them in-house since 2019 – see <a href="produkt-powell-linsen.html">Powell lenses</a>.'],
         ["Can your lasers operate continuously?", "Yes, our laser modules are designed for continuous industrial operation. Premium components ensure long-term stability and constant performance."],
       ]],

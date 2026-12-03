@@ -33,7 +33,7 @@ const T = {
     ],
     pathK: "So finden Sie Ihr Modul", pathH: "Drei Wege zum passenden Laser",
     paths: [
-      ["produktfinder.html", "Produktfinder", "Ein paar Fragen zu Ihrer Anwendung – wir zeigen die passenden Produkte.", "Finder starten"],
+      ["produkte.html", "Produktübersicht", "Alle Lasermodule und Optiken im Überblick – mit Datenblättern.", "Produkte ansehen"],
       ["konfigurator.html", "Konfigurator", "Wellenlänge, Leistung, Optik und Elektrik selbst zusammenstellen – mit Datenblatt.", "Konfigurieren"],
       ["kontakt.html", "Persönliche Beratung", "Beschreiben Sie uns Ihre Aufgabe. Wir empfehlen das passende Modul oder eine Anpassung.", "Anfrage senden"],
     ],
@@ -73,7 +73,7 @@ const T = {
     ],
     pathK: "Finding your module", pathH: "Three ways to the right laser",
     paths: [
-      ["produktfinder.html", "Product finder", "A few questions about your application – we show you the matching products.", "Start finder"],
+      ["produkte.html", "Product overview", "All laser modules and optics at a glance – with datasheets.", "View products"],
       ["konfigurator.html", "Configurator", "Put together wavelength, power, optics and electrics yourself – with datasheet.", "Configure"],
       ["kontakt.html", "Personal advice", "Describe your task. We recommend the right module or a customisation.", "Send inquiry"],
     ],
@@ -97,7 +97,7 @@ function branchen(lang) {
   return m[0];
 }
 
-// Produktsuche-Kreis (Idee von heidenhain.de): Kreis mit Frage, Produktbereich-Symbole, Suchfeld -> Produktfinder
+// Produktsuche-Kreis (Idee von heidenhain.de): Kreis mit Frage, Produktbereich-Symbole, Suchfeld -> Website-Suche
 const SEARCH = {
   de: { h: "Sie wissen genau, welches Produkt Sie benötigen?", label: "Produktsuche", ph: "Produktname, Wellenlänge oder Anwendung – z. B. MVpico, 660 nm", btn: "Suchen",
     nodes: [["machine-vision", "Machine Vision"], ["punktlaser", "Punktlaser"], ["powell-linsen", "Powell-Linsen"], ["linienlaser", "Linienlaser"]],
@@ -202,7 +202,7 @@ function main(t, A, lang) {
           <button type="submit">${S.btn}</button>
         </div>
         <datalist id="c-search-list">${NAMES_ALL.map((n) => `<option value="${n}">`).join("")}</datalist>
-        <p class="c-search__chips"><span>${S.hint}</span>${S.nodes.map(([k, l]) => `<a href="produkte.html?kategorie=${k}#produktfinder">${l}</a>`).join("")}</p>
+        <p class="c-search__chips"><span>${S.hint}</span>${S.nodes.map(([k, l]) => `<a href="produkte.html?kategorie=${k}#alle-produkte">${l}</a>`).join("")}</p>
       </form>
     </div>
   </section>

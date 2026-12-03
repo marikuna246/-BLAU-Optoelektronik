@@ -1,6 +1,5 @@
-/* Produktfinder auf der Produktseite – Aufbau nach dem Muster großer Laserhersteller:
-   Filterfeld (Wellenlänge, Betriebsart, Leistung, Anwendung, Bereich, Produkt, Ausstattung, Suche) + Ergebniskarten.
-   Daten: window.BLAU_FINDER (assets/finder-data.js, aus products.json erzeugt) + Ergänzungen unten. */
+/* Produktliste auf der Produktseite (ohne Filter – Produktfinder entfernt): alle Produkte als Karten, "Mehr laden".
+   ?kategorie=… zeigt nur einen Bereich. Daten: window.BLAU_FINDER (assets/finder-data.js) + Ergänzungen unten. */
 (function () {
   var root = document.querySelector("[data-pf]");
   if (!root || !window.BLAU_FINDER) return;
@@ -53,67 +52,16 @@
   });
   items.sort(function (a, b) { return (a.wl || 9999) - (b.wl || 9999) || a.name.localeCompare(b.name); });
 
-  // ---------- Filterfeld ----------
-  var WMIN = 405, WMAX = 905;
-  var opt = function (o) { return Object.keys(o).map(function (k) { return '<option value="' + k + '">' + esc(o[k]) + "</option>"; }).join(""); };
-  var names = {}; items.forEach(function (i) { names[i.slug] = i.name; });
+  // ---------- Nur Produktliste (ohne Filter); ?kategorie=… zeigt einen Bereich ----------
+  var k = (location.search.match(/kategorie=([\w-]+)/) || [])[1]; if (!AREAS[k]) k = "";
   root.innerHTML =
-    '<form class="pf-panel" data-pf-form onsubmit="return false">' +
-      '<div class="pf-searchbar"><label class="pf-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
-        '<span class="sr-only">' + t("Produkte durchsuchen", "Search products") + '</span><input type="search" data-q placeholder="' + t("Produkt, Wellenlänge oder Merkmal suchen – z. B. MVpico, 660 nm, M12", "Search product, wavelength or feature – e.g. MVpico, 660 nm, M12") + '"></label>' +
-        '<button type="button" class="pf-reset" data-reset><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>' + t("Filter zurücksetzen", "Reset filters") + "</button></div>" +
-      '<div class="pf-filters">' +
-      '<div class="pf-row pf-row--top">' +
-        '<fieldset class="pf-f pf-f--wl"><legend>' + t("Wellenlänge", "Wavelength") + '</legend>' +
-          '<div class="pf-range"><label class="pf-num"><input type="number" min="' + WMIN + '" max="' + WMAX + '" step="1" value="' + WMIN + '" data-wl-min aria-label="' + t("Wellenlänge von", "Wavelength from") + '"><span>nm</span></label>' +
-          '<div class="pf-slider"><span class="pf-slider__fill" data-wl-fill></span><input type="range" min="' + WMIN + '" max="' + WMAX + '" value="' + WMIN + '" data-wl-a aria-label="' + t("Wellenlänge von", "Wavelength from") + '"><input type="range" min="' + WMIN + '" max="' + WMAX + '" value="' + WMAX + '" data-wl-b aria-label="' + t("Wellenlänge bis", "Wavelength to") + '"></div>' +
-          '<label class="pf-num"><input type="number" min="' + WMIN + '" max="' + WMAX + '" step="1" value="' + WMAX + '" data-wl-max aria-label="' + t("Wellenlänge bis", "Wavelength to") + '"><span>nm</span></label></div></fieldset>' +
-        '<fieldset class="pf-f"><legend>' + t("Betriebsart", "Operating mode") + '</legend><div class="pf-chips">' + Object.keys(MODES).map(function (k) { return '<button type="button" aria-pressed="false" data-mode="' + k + '">' + MODES[k] + "</button>"; }).join("") + "</div></fieldset>" +
-        '<fieldset class="pf-f"><legend>' + t("Max. Leistung", "Max. power") + '</legend><div class="pf-chips">' + POWERS.map(function (r) { return '<button type="button" aria-pressed="false" data-power="' + r[0] + '">' + r[1] + "</button>"; }).join("") + "</div></fieldset>" +
-      "</div>" +
-      '<div class="pf-row pf-row--3">' +
-        '<label class="pf-f"><span class="pf-l">' + t("Anwendung", "Application") + '</span><select data-app><option value="">' + t("Alle", "All") + "</option>" + opt(APPS) + "</select></label>" +
-        '<label class="pf-f"><span class="pf-l">' + t("Bereich", "Product area") + '</span><select data-area><option value="">' + t("Alle", "All") + "</option>" + opt(AREAS) + "</select></label>" +
-        '<label class="pf-f"><span class="pf-l">' + t("Produktfamilie", "Product family") + '</span><select data-fam><option value="">' + t("Alle", "All") + "</option>" + opt(names) + "</select></label>" +
-      "</div>" +
-      '<div class="pf-row pf-row--bottom">' +
-        '<fieldset class="pf-f"><legend>' + t("Ausstattung wählen", "Select features") + '</legend><div class="pf-feats">' + Object.keys(FEATS).map(function (k) { return '<button type="button" aria-pressed="false" data-feat="' + k + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + FEATS[k][1] + "</svg><span>" + FEATS[k][0] + "</span></button>"; }).join("") + "</div></fieldset>" +
-      "</div>" +
-      "</div>" +
-    "</form>" +
-    '<div class="pf-bar"><p class="pf-count" aria-live="polite" data-count></p></div>' +
+    '<div class="pf-bar"><p class="pf-count" aria-live="polite" data-count></p>' +
+      (k ? '<p class="pf-area">' + t("Bereich: ", "Area: ") + "<b>" + esc(AREAS[k]) + '</b> · <a href="produkte.html#alle-produkte">' + t("Alle Produkte anzeigen", "Show all products") + "</a></p>" : "") + "</div>" +
     '<div class="pf-grid" data-grid></div>' +
-    '<p class="pf-empty" data-empty hidden>' + t("Kein passendes Produkt gefunden. Viele Werte passen wir für Sie an – ", "No matching product found. We can adapt many values for you – ") + '<a href="kontakt.html">' + t("fragen Sie uns", "ask us") + "</a>.</p>" +
     '<div class="pf-more"><button type="button" class="pf-more__btn" data-more hidden>' + t("Mehr laden", "Load more") + "</button></div>";
-
-  var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-  var wa = $("[data-wl-a]"), wb = $("[data-wl-b]"), wmin = $("[data-wl-min]"), wmax = $("[data-wl-max]"), fill = $("[data-wl-fill]");
+  var $ = function (s) { return root.querySelector(s); };
   var shown = PAGE;
-
-  function wlRange() { var a = +wa.value, b = +wb.value; return [Math.min(a, b), Math.max(a, b)]; }
-  function syncSlider(from) {
-    if (from === "num") { wa.value = Math.max(WMIN, Math.min(WMAX, +wmin.value || WMIN)); wb.value = Math.max(WMIN, Math.min(WMAX, +wmax.value || WMAX)); }
-    var r = wlRange(); if (from !== "num") { wmin.value = r[0]; wmax.value = r[1]; }
-    fill.style.left = ((r[0] - WMIN) / (WMAX - WMIN) * 100) + "%"; fill.style.right = ((WMAX - r[1]) / (WMAX - WMIN) * 100) + "%";
-  }
-  function pressed(attr) { return $$("[" + attr + '][aria-pressed="true"]').map(function (b) { return b.getAttribute(attr); }); }
-
-  function match(i) {
-    var r = wlRange(), full = r[0] <= WMIN && r[1] >= WMAX;
-    if (!full) { if (i.wlMin == null || i.wlMax < r[0] || i.wlMin > r[1]) return false; }
-    var modes = pressed("data-mode"); if (modes.length && !modes.some(function (m) { return i.x.mode.indexOf(m) >= 0; })) return false;
-    var pw = pressed("data-power"); if (pw.length && !pw.some(function (k) { var R = POWERS.filter(function (x) { return x[0] === k; })[0]; return i.p != null && i.p >= R[2] && i.p <= R[3]; })) return false;
-    var app = $("[data-app]").value; if (app && i.x.apps.indexOf(app) < 0) return false;
-    var area = $("[data-area]").value; if (area && i.x.area !== area) return false;
-    var fam = $("[data-fam]").value; if (fam && i.slug !== fam) return false;
-    var feats = pressed("data-feat"); if (feats.length && !feats.every(function (f) { return i.x.feats.indexOf(f) >= 0; })) return false;
-    var q = $("[data-q]").value.trim().toLowerCase();
-    if (q) {
-      var hay = [i.name, i.wl ? i.wl + " nm" : "", i.wl || "", AREAS[i.x.area] || "", TYPES[i.type] || "", i.x.feats.map(function (f) { return FEATS[f][0]; }).join(" "), i.x.apps.map(function (a) { return APPS[a]; }).join(" ")].join(" ").toLowerCase();
-      if (!q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; })) return false;
-    }
-    return true;
-  }
+  function match(i) { return !k || i.x.area === k; }
 
   function card(i) {
     var ds = i.x.ds ? DS + i.x.ds[EN ? 1 : 0] : null;
@@ -143,30 +91,11 @@
   function render() {
     var res = items.filter(match);
     $("[data-grid]").innerHTML = res.slice(0, shown).map(card).join("");
-    $("[data-count]").textContent = res.length + " " + (res.length === 1 ? t("Ergebnis", "result") : t("Ergebnisse", "results")) + (res.length > shown ? " · " + t("angezeigt: ", "showing ") + shown : "");
-    $("[data-empty]").hidden = res.length > 0;
+    var prods = res.map(function (i) { return i.slug; }).filter(function (s, n, a) { return a.indexOf(s) === n; }).length;
+    $("[data-count]").textContent = prods + " " + (prods === 1 ? t("Produkt", "product") : t("Produkte", "products")) + " · " + res.length + " " + t("Ausführungen", "versions") + (res.length > shown ? " · " + t("angezeigt: ", "showing ") + shown : "");
     $("[data-more]").hidden = res.length <= shown;
   }
-  function update() { shown = PAGE; render(); }
-
-  [wa, wb].forEach(function (s) { s.addEventListener("input", function () { syncSlider("range"); update(); }); });
-  [wmin, wmax].forEach(function (n) { n.addEventListener("change", function () { syncSlider("num"); syncSlider(); update(); }); });
-  $$("[data-mode],[data-power],[data-feat]").forEach(function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); update(); }); });
-  $$("select").forEach(function (s) { s.addEventListener("change", update); });
-  $("[data-q]").addEventListener("input", update);
   $("[data-more]").addEventListener("click", function () { shown += PAGE; render(); });
-  $("[data-reset]").addEventListener("click", function () {
-    wa.value = WMIN; wb.value = WMAX; syncSlider("range");
-    $$('[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-    $$("select").forEach(function (s) { s.value = ""; }); $("[data-q]").value = ""; update();
-  });
-
-  // Links wie produkte.html?kategorie=punktlaser wählen den Bereich vor
-  var k = (location.search.match(/kategorie=([\w-]+)/) || [])[1];
-  if (k && AREAS[k]) $("[data-area]").value = k;
-  // Suchwort von der Startseite (produkte.html?q=…) übernehmen und zum Finder springen
-  var qq = new URLSearchParams(location.search).get("q");
-  if (qq) { $("[data-q]").value = qq.slice(0, 80); setTimeout(function () { root.closest("section").scrollIntoView(); }, 50); }
-  if (k || qq) setTimeout(function () { var sec = root.closest("section"); if (sec && !qq) sec.scrollIntoView(); }, 50);
-  syncSlider("range"); render();
+  if (k) setTimeout(function () { var sec = root.closest("section"); if (sec) sec.scrollIntoView(); }, 50);
+  render();
 })();

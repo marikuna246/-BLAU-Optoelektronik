@@ -148,6 +148,5 @@ ${footer}
 </html>
 `;
 }
-fs.writeFileSync(path.join(root, "produktfinder.html"), page("de"));
-fs.writeFileSync(path.join(root, "en", "produktfinder.html"), page("en"));
+// Seite produktfinder.html entfällt (Produktfinder entfernt) – nur finder-data.js wird noch erzeugt
 console.log("Produktfinder erzeugt:", products.length, "Produkte,", allWl.length, "Wellenlängen,", allAngles.length, "Winkel");
