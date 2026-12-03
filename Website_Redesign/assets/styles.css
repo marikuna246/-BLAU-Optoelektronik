@@ -1498,3 +1498,32 @@ html body .ss__x:hover { background: #003d74; border-color: #003d74; color: #fff
 .faq .faq__item summary::after { content: none; display: none; } .faq .faq__item summary { position: static; padding-right: 20px; }
 @media (min-width: 1120px) and (max-width: 1319px) { .search-toggle__t { display: none !important; } html body .search-toggle { min-width: 0; width: 42px; padding: 0; justify-content: center; } .main-nav ul { gap: 2px; } .main-nav a { padding-left: 9px; padding-right: 9px; } }
 @media (min-width: 1120px) and (max-width: 1239px) { html body .main-nav a { padding-left: 6px !important; padding-right: 6px !important; font-size: .8rem !important; } html body .header-actions .btn--accent { padding-left: 12px; padding-right: 12px; } }
+
+/* ---------- Produkte-Menü (Aufklappen unter "Produkte", nur Desktop) ---------- */
+html body .header-inner { position: relative; }
+.nav-drop { display: none; }
+@media (min-width: 1120px) {
+  .main-nav li.has-drop { position: static; }
+  html body .main-nav li.has-drop > a { display: inline-flex; align-items: center; gap: 6px; }
+  html body .main-nav li.has-drop > a::after { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; opacity: .7; }
+  html body .main-nav li.has-drop:hover > a::after, html body .main-nav li.has-drop:focus-within > a::after { transform: translateY(1px) rotate(-135deg); }
+  .nav-drop { display: block; position: absolute; left: 0; right: 0; top: 100%; padding-top: 10px; z-index: 120;
+    opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+  .main-nav li.has-drop:hover .nav-drop, .main-nav li.has-drop:focus-within .nav-drop { opacity: 1; visibility: visible; transform: none; transition-delay: .06s, .06s, 0s; }
+  .nav-drop__in { display: grid; grid-template-columns: 1.35fr 1fr 1.05fr; gap: 8px 36px; padding: 28px 30px 22px; background: #fff; border: 1px solid #d9dfe4; border-radius: 14px; box-shadow: 0 24px 50px -24px rgba(0, 30, 60, .45); }
+  html body .main-nav .nav-drop a { text-transform: none !important; letter-spacing: 0; font-family: var(--font); color: #10171c !important; background: none !important; box-shadow: none !important; border-radius: 6px; }
+  html body .main-nav .nav-drop a.nav-drop__h { display: inline-block; padding: 0 0 8px; margin-bottom: 6px; font-family: var(--font-head); font-weight: 700; font-size: .78rem !important; letter-spacing: .08em; text-transform: uppercase !important; color: #00829a !important; border-bottom: 2px solid #e6f6fa; border-radius: 0; }
+  html body .main-nav .nav-drop a.nav-drop__h:hover { color: #003d74 !important; border-color: #00a6c1; }
+  .nav-drop ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 1px; }
+  .nav-drop__col--mv ul { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  html body .main-nav .nav-drop ul a { display: block; padding: 7px 10px 7px 0; font-size: .95rem !important; font-weight: 500; transition: color .2s, padding .2s; }
+  html body .main-nav .nav-drop ul a:hover, html body .main-nav .nav-drop ul a[aria-current="page"] { color: #003d74 !important; padding-left: 6px; box-shadow: inset 2px 0 0 #00a6c1 !important; }
+  .nav-drop__cta { align-self: start; padding: 22px; border-radius: 12px; background: #003d74; color: rgba(255, 255, 255, .82); font-size: .9rem; line-height: 1.5; }
+  .nav-drop__cta p { margin: 0 0 14px; }
+  .nav-drop__cta .nav-drop__ctah { margin-bottom: 6px; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: #fff; }
+  html body .main-nav .nav-drop a.nav-drop__btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: #00a6c1 !important; color: #fff !important; font-weight: 600; font-size: .88rem !important; }
+  html body .main-nav .nav-drop a.nav-drop__btn:hover { background: #00cdda !important; color: #003d74 !important; }
+  html body .main-nav .nav-drop a.nav-drop__all { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 14px 0 0; margin-top: 2px; border-top: 1px solid #eceff2; width: 100%; border-radius: 0; font-weight: 600; font-size: .92rem !important; color: #003d74 !important; }
+  .nav-drop svg { width: 16px; height: 16px; transition: transform .2s; }
+  .nav-drop a:hover svg { transform: translateX(3px); }
+}
