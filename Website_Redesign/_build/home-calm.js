@@ -15,7 +15,7 @@ const T = {
     vPill: "Präzision in Licht und Optik", vH1: "Lasermodule für präzises Messen, Prüfen und Ausrichten",
     vLead: "Wir entwickeln und fertigen Linienlaser, Punktlaser und Powell-Linsen – für Bildverarbeitung, Maschinenbau, Medizintechnik und Forschung. Als Standardprodukt oder genau nach Ihren Vorgaben, seit 1987 in Überlingen am Bodensee.",
     vB2: "Beratung anfragen", vPause: "Video anhalten", vPlay: "Video abspielen",
-    trust: [["Seit 1987", "Erfahrung in Optoelektronik"], ["Made in Germany", "Entwicklung &amp; Fertigung"], ["ISO 9001:2015", "zertifiziert"], ["Eigene Powell-Linsen", "aus eigener Fertigung"]],
+    trust: [["30+", "Jahre Erfahrung"], ["500+", "Powell-Linsen pro Woche"], ["100 %", "Made in Germany"], ["40.000+", "Lasermodule pro Jahr"]],
     trustLabel: "Fakten über BLAU Optoelektronik",
     catK: "Sortiment", catH: "Was wir herstellen", catP: "Fünf Produktbereiche – alle in Überlingen entwickelt und gefertigt.", catAll: "Alle Produkte",
     cats: [
@@ -55,7 +55,7 @@ const T = {
     vPill: "Precision in light and optics", vH1: "Laser modules for precise measuring, inspection and alignment",
     vLead: "We develop and manufacture line lasers, dot lasers and Powell lenses – for machine vision, mechanical engineering, medical technology and research. As standard products or built to your specifications, in Überlingen on Lake Constance since 1987.",
     vB2: "Request advice", vPause: "Pause video", vPlay: "Play video",
-    trust: [["Since 1987", "Experience in optoelectronics"], ["Made in Germany", "Development &amp; production"], ["ISO 9001:2015", "certified"], ["Own Powell lenses", "made in-house"]],
+    trust: [["30+", "Years of experience"], ["500+", "Powell lenses per week"], ["100%", "Made in Germany"], ["40,000+", "Laser modules per year"]],
     trustLabel: "Facts about BLAU Optoelektronik",
     catK: "Product range", catH: "What we make", catP: "Five product areas – all developed and manufactured in Überlingen.", catAll: "All products",
     cats: [
