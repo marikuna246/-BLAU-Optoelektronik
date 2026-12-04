@@ -51,3 +51,25 @@
   var io = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); }); }, { threshold: 0.15 });
   s.forEach(function (e) { io.observe(e); });
 })();
+
+/* Video unten (Kontakt-Abschnitt): lädt erst bei Sicht, läuft nur sichtbar, Pause-Knopf */
+(function () {
+  var sec = document.querySelector(".c-ctav"); if (!sec) return;
+  var v = sec.querySelector("video"), b = sec.querySelector(".c-ctav__toggle"), user = false, seen = false;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  v.addEventListener("playing", function () { sec.classList.add("is-playing"); });
+  v.addEventListener("loadedmetadata", function () { if (v.duration) v.currentTime = v.duration / 2; }); // andere Stelle als oben
+  function load() { if (!seen) { seen = true; v.src = v.getAttribute("data-src"); } }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { load(); if (!user) play(); } else if (seen) v.pause();
+    }, { rootMargin: "200px 0px" }).observe(sec);
+  } else { load(); play(); }
+  b.addEventListener("click", function () {
+    user = !v.paused || !seen ? true : false;
+    if (user) { load(); v.pause(); } else play();
+    sec.classList.toggle("is-paused", user);
+    b.setAttribute("aria-pressed", user ? "true" : "false");
+    b.setAttribute("aria-label", user ? b.dataset.lPlay : b.dataset.lPause);
+  });
+})();

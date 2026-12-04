@@ -317,3 +317,22 @@
 /* nur laufen, solange sichtbar (home-video.js setzt .is-live) */
 .ls-scene * { animation-play-state: paused !important; }
 .ls-scene.is-live * { animation-play-state: running !important; }
+
+/* ===== Video unten (Kontakt-Abschnitt) – erzeugt von _build/cta-video.js ===== */
+.c-ctav { position: relative; overflow: hidden; background: #003d74; color: #fff; padding-block: clamp(72px, 9vw, 120px); }
+.c-ctav__bg { position: absolute; inset: 0; }
+.c-ctav__bg video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scaleX(-1) scale(1.06); opacity: 0; transition: opacity 1.2s ease; }
+.c-ctav.is-playing .c-ctav__bg video { opacity: 1; }
+.c-ctav__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 45, 90, .94) 0%, rgba(0, 51, 104, .82) 55%, rgba(0, 61, 116, .62) 100%); }
+.c-ctav__shade::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #00cdda, transparent); box-shadow: 0 0 18px #00cdda; opacity: .8; }
+.c-ctav .wrap { position: relative; z-index: 1; }
+.c-ctav .c-cta h2 { color: #fff; }
+.c-ctav .c-cta p { color: rgba(255, 255, 255, .82); }
+.c-ctav .c-cta__box { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.c-ctav .c-cta__box a.direct { color: #fff; }
+.c-ctav .c-cta__box a.direct svg { color: #7ff4fb; }
+.c-ctav .c-cta__box a.direct:hover { color: #7ff4fb; }
+.c-ctav .c-cta__box small { color: rgba(255, 255, 255, .7); }
+.c-ctav .c-video__toggle .i-play, .c-ctav.is-paused .c-video__toggle .i-pause { display: none; }
+.c-ctav.is-paused .c-video__toggle .i-play { display: block; }
+@media (max-width: 639px) { .calm .c-ctav .c-video__toggle { top: auto; bottom: 16px; right: 16px; } }
