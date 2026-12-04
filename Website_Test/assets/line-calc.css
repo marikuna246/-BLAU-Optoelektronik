@@ -1,0 +1,44 @@
+/* ===== Linienlängen-Rechner (Tools-Seite) – erzeugt von _build/line-calc.js ===== */
+.lc-box { display: grid; border-radius: 24px; overflow: hidden; border: 1px solid #d9dfe4; background: #fff; box-shadow: 0 10px 30px rgba(0, 61, 116, .08); }
+@media (min-width: 960px) { .lc-box { grid-template-columns: 1.15fr 1fr; } }
+.lc-scene { background: #0b1622; display: flex; align-items: center; }
+.lc-svg { display: block; width: 100%; height: auto; }
+.lc-grid { stroke: rgba(255, 255, 255, .04); fill: none; }
+.lc-surf { fill: #1a2633; }
+.lc-glow { stroke: #00cdda; stroke-width: 10; stroke-linecap: round; opacity: .8; filter: blur(4px); }
+.lc-line { stroke: #d6fdff; stroke-width: 2.4; stroke-linecap: round; }
+.lc-fan, .lc-glow, .lc-line, .lc-ll { transition: all .25s ease; }
+.lc-arc { fill: none; stroke: #7ff4fb; stroke-width: 1.6; }
+.lc-at { fill: #e6f7fa; font: 600 15px/1 var(--font-head, system-ui), system-ui, sans-serif; }
+.lc-dim line, .lc-dim path { stroke: #8ea4bd; stroke-width: 1.4; fill: none; }
+.lc-dim text { fill: #c9d6e3; font: 600 14px/1 var(--font-head, system-ui), system-ui, sans-serif; }
+.lc-cable { stroke: #3b444c; stroke-width: 5; fill: none; }
+.lc-body { fill: #0b4d8c; } .lc-ring { fill: #9aa6b2; } .lc-ap { fill: #7ff4fb; }
+.lc-ctl { padding: clamp(22px, 3vw, 36px); }
+.lc-tabs { display: inline-flex; padding: 4px; border-radius: 99px; background: #eceff2; margin-bottom: 20px; flex-wrap: wrap; }
+.lc-tabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 99px; font: 600 .88rem/1.2 var(--font-head, system-ui), system-ui, sans-serif; color: #5a656e; cursor: pointer; }
+.lc-tabs button[aria-selected="true"] { background: #003d74; color: #fff; }
+.lc-tabs button:focus-visible { outline: 2px solid #00a6c1; outline-offset: 2px; }
+.lc-field { margin-bottom: 16px; }
+.lc-field label { display: block; font-family: var(--font-head); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #5a656e); margin-bottom: 6px; }
+.lc-row { display: flex; align-items: center; gap: 14px; }
+.lc-row input[type="range"] { flex: 1; accent-color: #003d74; min-width: 0; }
+.lc-num { display: inline-flex; align-items: center; gap: 6px; color: var(--muted, #5a656e); font-size: .9rem; white-space: nowrap; }
+.lc-num input { width: 84px; padding: 7px 8px; border: 1px solid #c8d3df; border-radius: 8px; font: inherit; color: #10171c; text-align: right; }
+.lc-num input:focus-visible { outline: 2px solid #00a6c1; outline-offset: 1px; }
+.lc-out { min-width: 48px; text-align: right; font-family: var(--font-head); font-weight: 700; color: #003d74; font-size: 1.05rem; }
+.lc-ticks { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted, #5a656e); margin: 4px 70px 0 6px; }
+.lc-ticks span { width: 0; display: flex; justify-content: center; }
+.lc-res { margin: 8px 0 14px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #f2f7fb, #e8f2f8); border: 1px solid #d6e3ee; }
+.lc-rl { margin: 0; font-family: var(--font-head); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #5a656e); }
+.lc-rv { margin: 2px 0 0; font-family: var(--font-head); line-height: 1.1; }
+.lc-rv b { font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); color: #003d74; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lc-std { margin: 8px 0 0; color: #10171c; }
+.lc-std b { color: #00839a; }
+.lc-wh { margin: 0 0 8px; font-family: var(--font-head); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #5a656e); }
+.lc-prods { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.lc-prods a { display: inline-block; padding: 7px 12px; border-radius: 99px; border: 1px solid #d3deea; background: #f6f9fc; color: #003d74; text-decoration: none; font-weight: 650; font-size: .9rem; animation: lc-in .3s ease both; animation-delay: calc(var(--j, 0) * 35ms); }
+.lc-prods a:hover { border-color: #00a6c1; background: #fff; }
+@keyframes lc-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.lc-note { font-size: .84rem; color: var(--muted, #5a656e); margin: 0 0 12px; }
+@media (max-width: 600px) { .lc-ticks span:nth-child(even) { visibility: hidden; } .lc-ticks { margin-right: 62px; } }

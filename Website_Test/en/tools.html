@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css?v=2026120408">
+  <link rel="stylesheet" href="../assets/line-calc.css?v=2026120412">
   <link rel="stylesheet" href="../assets/wl-picker.css?v=2026120411">
 </head>
 <body class="dark-top">
@@ -101,6 +102,7 @@
       <div class="tool-grid tools-own reveal-stagger">
         <a class="tool tool--featured" href="konfigurator.html"><h3>Module configurator</h3><p>Your laser module in 7 steps – with 3D model, datasheet and direct inquiry.</p><span class="link-arrow">Configure now <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <a class="tool" href="#wellenlaenge"><h3>Wavelength slider</h3><p>See the laser line colour from 405 to 905 nm – with all BLAU modules per wavelength.</p><span class="link-arrow">Try it <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tool" href="#linienlaenge"><h3>Line length calculator</h3><p>Calculate line length from distance and fan angle – or find the right angle.</p><span class="link-arrow">Calculate <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -140,6 +142,51 @@
     <script type="application/json" class="c-wl__data">{"wls":[405,445,450,520,525,532,640,660,685,785,808,830,850,905],"prods":[{"s":"mvnano","n":"MVnano","c":{"405":100,"450":75,"520":80,"640":100,"660":100,"685":40,"785":100,"830":80,"850":40}},{"s":"mvpulse","n":"MVpulse","c":{"450":80,"520":80,"640":100,"660":100,"785":100}},{"s":"mvpulsehp","n":"MVpulseHP","c":{"445":1000,"525":500,"660":500,"808":500}},{"s":"mvfemto","n":"MVfemto","c":{"405":30,"450":50,"520":10,"640":20,"660":30,"685":40,"785":10,"830":40,"850":40}},{"s":"linienlaser","n":"Line laser","c":{"405":-1,"450":-1,"520":-1,"532":-1,"640":-1,"660":-1,"685":-1,"785":-1,"850":-1,"905":-1}},{"s":"punktlaser","n":"Dot laser","c":{"405":100,"450":50,"520":40,"532":5,"640":100,"660":100,"685":40,"785":100,"850":40}},{"s":"mvgoldhp","n":"MVgoldHP","c":{"445":2000,"525":1000,"660":1000,"808":1000}},{"s":"mvmicro","n":"MVmicro / MV18","c":{"405":100,"450":70,"520":80,"640":100,"660":100,"685":40,"785":100,"830":80,"850":40}},{"s":"mvpico","n":"MVpico","c":{"405":30,"450":50,"520":10,"640":100,"660":100,"685":40,"785":100,"830":40,"850":40}}],"t":{"bands":{"v":["Violet","Short wavelength for very fine lines – suitable e.g. for shiny or glowing metal surfaces."],"b":["Blue","Fine, sharp lines – suitable e.g. for shiny or glowing metal surfaces."],"g":["Green","Especially bright to the human eye – easy to see for positioning and alignment."],"r":["Red","The classic for machine vision and alignment – matches many camera sensors."],"ir":["Infrared","Invisible to the eye – ideal when the light must not disturb people or processes."]},"avail":"Available at this wavelength","upto":"up to","ir":"Invisible to the eye – only suggested here"}}</script>
   </section>
   <!-- wl-picker:end -->
+
+  <!-- line-calc:start -->
+  <section class="section section--panel c-lc" id="linienlaenge" aria-labelledby="lc-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Line length</p><h2 id="lc-title">How long will my laser line be?</h2><p class="lead">Enter working distance and fan angle – or the line length you need.</p></div>
+      <div class="lc-box" data-lc>
+        <div class="lc-scene">
+          <svg class="lc-svg" viewBox="0 0 600 380" role="img" aria-label="Drawing: laser module with light fan, working distance and line length"><defs>
+            <linearGradient id="lc-fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00cdda" stop-opacity=".55"/><stop offset="1" stop-color="#00cdda" stop-opacity=".12"/></linearGradient></defs>
+            <rect width="600" height="380" fill="#0b1622"/>
+            <path class="lc-grid" d="M0,0 V380 M60,0 V380 M120,0 V380 M180,0 V380 M240,0 V380 M300,0 V380 M360,0 V380 M420,0 V380 M480,0 V380 M540,0 V380 M600,0 V380 M0,0 H600 M0,60 H600 M0,120 H600 M0,180 H600 M0,240 H600 M0,300 H600 M0,360 H600"/>
+            <rect class="lc-surf" x="0" y="320" width="600" height="60"/>
+            <polygon class="lc-fan" fill="url(#lc-fan)" points="300,72 100,320 500,320"/>
+            <line class="lc-glow" x1="100" y1="320" x2="500" y2="320"/><line class="lc-line" x1="100" y1="320" x2="500" y2="320"/>
+            <path class="lc-arc" d=""/><text class="lc-at" x="300" y="128" text-anchor="middle"></text>
+            <g class="lc-dim lc-dim--d"><line x1="560" y1="72" x2="560" y2="320"/><path d="M552,72 H568 M552,320 H568"/><text class="lc-dt" x="548" y="200" text-anchor="end"></text></g>
+            <g class="lc-dim lc-dim--l"><line class="lc-ll" x1="100" y1="348" x2="500" y2="348"/><path class="lc-lt" d=""/><text class="lc-lx" x="300" y="370" text-anchor="middle"></text></g>
+            <g><path d="M300,0 V16" class="lc-cable"/><rect x="286" y="14" width="28" height="46" rx="4" class="lc-body"/><rect x="283" y="56" width="34" height="12" rx="3" class="lc-ring"/><ellipse cx="300" cy="70" rx="8" ry="3" class="lc-ap"/></g>
+          </svg>
+        </div>
+        <div class="lc-ctl">
+          <div class="lc-tabs" role="tablist" aria-label="Line length">
+            <button type="button" role="tab" id="lc-t1" aria-selected="true" aria-controls="lc-p" data-mode="len">Calculate line length</button>
+            <button type="button" role="tab" id="lc-t2" aria-selected="false" aria-controls="lc-p" data-mode="ang" tabindex="-1">Calculate fan angle</button>
+          </div>
+          <div id="lc-p" role="tabpanel" aria-labelledby="lc-t1">
+            <div class="lc-field"><label for="lc-d">Working distance</label><div class="lc-row"><input id="lc-d" type="range" min="20" max="2000" step="10" value="300"><span class="lc-num"><input id="lc-dn" type="number" min="1" max="10000" step="1" value="300" aria-label="Working distance (mm)"> mm</span></div></div>
+            <div class="lc-field" data-f="ang"><label for="lc-a">Fan angle</label><div class="lc-row"><input id="lc-a" type="range" min="0" max="8" step="1" value="5"><output class="lc-out" id="lc-ao" for="lc-a">45°</output></div>
+              <div class="lc-ticks" aria-hidden="true"><span>1°</span><span>5°</span><span>10°</span><span>20°</span><span>30°</span><span>45°</span><span>60°</span><span>75°</span><span>90°</span></div></div>
+            <div class="lc-field" data-f="len" hidden><label for="lc-l">Required line length</label><div class="lc-row"><input id="lc-l" type="range" min="10" max="4000" step="10" value="500"><span class="lc-num"><input id="lc-ln" type="number" min="1" max="20000" step="1" value="500" aria-label="Required line length (mm)"> mm</span></div></div>
+            <div class="lc-res" aria-live="polite">
+              <p class="lc-rl" data-rl>Line length</p><p class="lc-rv"><b data-rv>–</b></p>
+              <p class="lc-std" data-std hidden>Nearest BLAU standard angle: <b data-sv></b></p>
+            </div>
+            <p class="lc-wh">Modules with this angle</p>
+            <ul class="lc-prods" data-prods></ul>
+            <p class="lc-note">Approximation: L = 2 · d · tan(α/2). The usable line length also depends on optics and homogeneity – we are happy to advise.</p>
+            <a class="link-arrow" href="kontakt.html">Ask for advice <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" class="lc-data">{"angles":[1,5,10,20,30,45,60,75,90],"prods":[{"s":"mvnano","n":"MVnano","a":[1,5,10,20,30,45,60,75,90]},{"s":"mvpulse","n":"MVpulse","a":[5,10,20,30,45,60,75,90]},{"s":"mvpulsehp","n":"MVpulseHP","a":[5,10,20,30,45,60,75]},{"s":"mvsquare","n":"MVsquare","a":[1,5,10,20,30,45,60,75,90]},{"s":"mvfemto","n":"MVfemto","a":[1,5,10,20,30,45,60,75,90]},{"s":"mvgoldhp","n":"MVgoldHP","a":[5,10,20,30,45,60,75]},{"s":"mvmicro","n":"MVmicro / MV18","a":[1,5,10,20,30,45,60,75,90]},{"s":"mvpico","n":"MVpico","a":[1,5,10,20,30,45,60,75,90]}],"t":{"gives":"gives","none":"Larger than our standard angles – please contact us."},"rl":"Line length","ra":"Required fan angle"}</script>
+  </section>
+  <!-- line-calc:end -->
 
   <section class="section section--panel" aria-labelledby="calc-title">
     <div class="wrap">
@@ -207,6 +254,7 @@
 
 <script src="../assets/main.js?v=2026120408" defer></script>
 <script src="../assets/search.js?v=2026120408" defer></script>
+<script src="../assets/line-calc.js?v=2026120412" defer></script>
 <script src="../assets/wl-picker.js?v=2026120411" defer></script>
 </body>
 </html>
