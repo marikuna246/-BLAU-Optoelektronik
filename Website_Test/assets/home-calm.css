@@ -240,3 +240,4 @@
 .c-trust.is-count.is-in li:nth-child(4) { transition-delay: .36s; }
 .c-trust.is-count b::after { content: ""; display: block; width: 0; height: 3px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, #003d74, #00a6c1); transition: width 1.6s cubic-bezier(.2,.7,.2,1) .2s; }
 .c-trust.is-count.is-in b::after { width: 36px; }
+@media (prefers-reduced-motion: reduce) { .c-trust.is-count li { transform: none !important; } }

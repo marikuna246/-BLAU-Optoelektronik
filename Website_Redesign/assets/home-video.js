@@ -16,7 +16,7 @@
   var box = document.querySelector(".c-trust"); if (!box) return;
   var els = [].slice.call(box.querySelectorAll("b"));
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) return; // Hochzählen auch bei "Bewegung reduzieren" (keine Bewegung, nur Zahlen); Gleiten per CSS aus
   var EN = document.documentElement.lang === "en";
   var items = els.map(function (b) {
     var m = b.textContent.match(/^(\D*)([\d.,]+)(.*)$/); if (!m) return null;
@@ -29,13 +29,17 @@
   box.classList.add("is-count");
   var io = new IntersectionObserver(function (en) {
     if (!en[0].isIntersecting) return; io.disconnect();
+    var wait = Math.max(0, 900 - performance.now()); // nicht schon während des Ladens fertig zählen
+    setTimeout(go, wait + 250);
+  }, { threshold: 0.6 });
+  function go() {
     box.classList.add("is-in");
-    var t0 = performance.now(), D = 1800;
+    var t0 = performance.now(), D = 2400;
     (function step(t) {
       var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
       items.forEach(function (it) { it.b.textContent = it.pre + fmt(Math.round(it.n * e), it.sep) + it.suf; });
       if (p < 1) requestAnimationFrame(step);
     })(t0);
-  }, { threshold: 0.4 });
+  }
   io.observe(box);
 })();
