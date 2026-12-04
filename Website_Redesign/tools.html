@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css?v=2026120408">
+  <link rel="stylesheet" href="assets/wl-picker.css?v=2026120411">
 </head>
 <body class="dark-top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,9 +100,46 @@
       <div class="section-head"><p class="eyebrow">Auf dieser Website</p><h2 id="own-title" class="sr-only">Auf dieser Website</h2></div>
       <div class="tool-grid tools-own reveal-stagger">
         <a class="tool tool--featured" href="konfigurator.html"><h3>Modul-Konfigurator</h3><p>In 7 Schritten zu Ihrem Lasermodul – mit 3D-Modell, Datenblatt und direkter Anfrage.</p><span class="link-arrow">Jetzt konfigurieren <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tool" href="#wellenlaenge"><h3>Wellenlängen-Regler</h3><p>Farbe der Laserlinie von 405 bis 905 nm ansehen – mit allen BLAU-Modulen je Wellenlänge.</p><span class="link-arrow">Ausprobieren <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </section>
+
+  <!-- wl-picker:start -->
+  <section class="section c-wl" id="wellenlaenge" aria-labelledby="wl-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Wellenlängen</p><h2 id="wl-title">Welche Wellenlänge brauchen Sie?</h2><p class="lead">Ziehen Sie den Regler – die Laserlinie zeigt die Farbe, darunter sehen Sie, welche BLAU-Module es damit gibt.</p></div>
+      <div class="c-wl__box" data-wl style="--wl:#ff2a00">
+        <div class="c-wl__scene">
+          <svg class="wl-svg" viewBox="0 0 600 380" role="img" aria-label="Ein Lasermodul projiziert eine Laserlinie in der gewählten Farbe auf ein Werkstück"><defs>
+            <linearGradient id="wl-fan" x1="0" y1="0" x2="0" y2="1"><stop class="wl-s1" offset="0"/><stop class="wl-s2" offset="1"/></linearGradient>
+            <radialGradient id="wl-amb" cx=".5" cy=".85" r=".6"><stop class="wl-s3" offset="0"/><stop offset="1" stop-color="#0b1622" stop-opacity="0"/></radialGradient></defs>
+            <rect width="600" height="380" fill="#0b1622"/><rect width="600" height="380" fill="url(#wl-amb)"/>
+            <path class="wl-grid" d="M0,0 V380 M60,0 V380 M120,0 V380 M180,0 V380 M240,0 V380 M300,0 V380 M360,0 V380 M420,0 V380 M480,0 V380 M540,0 V380 M600,0 V380 M0,0 H600 M0,60 H600 M0,120 H600 M0,180 H600 M0,240 H600 M0,300 H600 M0,360 H600"/>
+            <polygon class="wl-plate" points="40,288 560,288 600,350 0,350"/><polygon class="wl-plate-e" points="0,350 600,350 600,362 0,362"/>
+            <polygon class="wl-blk" points="240,276 360,276 364,300 236,300"/><polygon class="wl-blk-f" points="236,300 364,300 364,306 236,306"/>
+            <polygon class="wl-fan" fill="url(#wl-fan)" points="300,104 70,300 240,300 240,276 360,276 360,300 530,300"/>
+            <polyline class="wl-glow" points="70,300 240,300 240,276 360,276 360,300 530,300"/><polyline class="wl-line" points="70,300 240,300 240,276 360,276 360,300 530,300"/>
+            <g class="wl-mod"><path d="M300,0 V40" class="wl-cable"/><rect x="286" y="38" width="28" height="56" rx="4" class="wl-body"/><rect x="283" y="86" width="34" height="14" rx="3" class="wl-ring"/><ellipse cx="300" cy="102" rx="8" ry="3" class="wl-ap"/></g>
+          </svg>
+          <p class="c-wl__ir" hidden>Für das Auge unsichtbar – hier nur angedeutet</p>
+        </div>
+        <div class="c-wl__ctl">
+          <p class="c-wl__val"><b data-nm>660</b> <span>nm</span></p>
+          <p class="c-wl__band"><span class="c-wl__dot"></span><b data-band></b></p>
+          <p class="c-wl__hint" data-hint></p>
+          <label class="c-wl__lab" for="wl-range">Wellenlänge wählen</label>
+          <input class="c-wl__range" id="wl-range" type="range" min="0" max="13" step="1" value="7">
+          <div class="c-wl__ticks" aria-hidden="true"><span>405</span><span>445</span><span>450</span><span>520</span><span>525</span><span>532</span><span>640</span><span>660</span><span>685</span><span>785</span><span>808</span><span>830</span><span>850</span><span>905</span></div>
+          <p class="c-wl__avail" data-avail-h></p>
+          <ul class="c-wl__prods" data-prods aria-live="polite"></ul>
+          <a class="link-arrow c-wl__cfg" href="konfigurator.html">Im Konfigurator zusammenstellen <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" class="c-wl__data">{"wls":[405,445,450,520,525,532,640,660,685,785,808,830,850,905],"prods":[{"s":"mvnano","n":"MVnano","c":{"405":100,"450":75,"520":80,"640":100,"660":100,"685":40,"785":100,"830":80,"850":40}},{"s":"mvpulse","n":"MVpulse","c":{"450":80,"520":80,"640":100,"660":100,"785":100}},{"s":"mvpulsehp","n":"MVpulseHP","c":{"445":1000,"525":500,"660":500,"808":500}},{"s":"mvfemto","n":"MVfemto","c":{"405":30,"450":50,"520":10,"640":20,"660":30,"685":40,"785":10,"830":40,"850":40}},{"s":"linienlaser","n":"Linienlaser","c":{"405":-1,"450":-1,"520":-1,"532":-1,"640":-1,"660":-1,"685":-1,"785":-1,"850":-1,"905":-1}},{"s":"punktlaser","n":"Punktlaser","c":{"405":100,"450":50,"520":40,"532":5,"640":100,"660":100,"685":40,"785":100,"850":40}},{"s":"mvgoldhp","n":"MVgoldHP","c":{"445":2000,"525":1000,"660":1000,"808":1000}},{"s":"mvmicro","n":"MVmicro / MV18","c":{"405":100,"450":70,"520":80,"640":100,"660":100,"685":40,"785":100,"830":80,"850":40}},{"s":"mvpico","n":"MVpico","c":{"405":30,"450":50,"520":10,"640":100,"660":100,"685":40,"785":100,"830":40,"850":40}}],"t":{"bands":{"v":["Violett","Kurze Wellenlänge für sehr feine Linien – geeignet z. B. für glänzende oder glühende Metalloberflächen."],"b":["Blau","Feine, scharfe Linien – geeignet z. B. für glänzende oder glühende Metalloberflächen."],"g":["Grün","Für das menschliche Auge besonders hell – gut sichtbar beim Positionieren und Ausrichten."],"r":["Rot","Der Klassiker für Bildverarbeitung und Ausrichtung – passt zu vielen Kamerasensoren."],"ir":["Infrarot","Unsichtbar für das Auge – ideal, wenn das Licht Menschen oder Prozesse nicht stören soll."]},"avail":"Erhältlich mit dieser Wellenlänge","upto":"bis","ir":"Für das Auge unsichtbar – hier nur angedeutet"}}</script>
+  </section>
+  <!-- wl-picker:end -->
 
   <section class="section section--panel" aria-labelledby="calc-title">
     <div class="wrap">
@@ -169,5 +207,6 @@
 
 <script src="assets/main.js?v=2026120408" defer></script>
 <script src="assets/search.js?v=2026120408" defer></script>
+<script src="assets/wl-picker.js?v=2026120411" defer></script>
 </body>
 </html>
