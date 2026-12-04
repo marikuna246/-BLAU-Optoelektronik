@@ -73,3 +73,28 @@
     b.setAttribute("aria-label", user ? b.dataset.lPlay : b.dataset.lPause);
   });
 })();
+
+/* Explosionsansicht: Scroll-Position steuert das Zerlegen des MVnano */
+(function () {
+  var sec = document.querySelector(".c-exp"); if (!sec) return;
+  var parts = [].map.call(sec.querySelectorAll(".ex-part"), function (g) { return { g: g, dx: +g.dataset.dx, dy: +g.dataset.dy, id: g.dataset.part }; });
+  var beam = sec.querySelector(".ex-beam"), fan = sec.querySelector(".ex-fan"), cap = sec.querySelector("[data-cap]");
+  var caps = []; try { caps = JSON.parse(sec.querySelector(".c-exp__caps").textContent); } catch (e) {}
+  var last = -1, ci = 0, ticking = false;
+  function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function render() {
+    ticking = false;
+    var r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / (span > 0 ? span : 1)));
+    if (Math.abs(p - last) < .001) return; last = p;
+    var e = ss(.08, .55, p), lab = ss(.5, .72, p);
+    parts.forEach(function (o) { o.g.setAttribute("transform", "translate(" + (o.dx * e).toFixed(1) + " " + (o.dy * e).toFixed(1) + ")"); });
+    var pw = 603 + 150 * e; beam.setAttribute("x2", pw.toFixed(1));
+    var ax = 630 + 150 * e; fan.setAttribute("points", ax.toFixed(1) + ",220 1000," + (110 + 40 * e).toFixed(1) + " 1000," + (330 - 40 * e).toFixed(1));
+    sec.style.setProperty("--p", p.toFixed(3)); sec.style.setProperty("--lab", lab.toFixed(3));
+    var k = p < .2 ? 0 : p < .74 ? 1 : 2;
+    if (k !== ci && caps[k]) { ci = k; cap.style.opacity = 0; setTimeout(function () { cap.textContent = caps[ci]; cap.style.opacity = 1; }, 180); }
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+  window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); render();
+})();

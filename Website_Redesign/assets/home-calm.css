@@ -336,3 +336,57 @@
 .c-ctav .c-video__toggle .i-play, .c-ctav.is-paused .c-video__toggle .i-pause { display: none; }
 .c-ctav.is-paused .c-video__toggle .i-play { display: block; }
 @media (max-width: 639px) { .calm .c-ctav .c-video__toggle { top: auto; bottom: 16px; right: 16px; } }
+
+/* ===== Explosionsansicht ("Was steckt in einem Lasermodul?") – erzeugt von _build/explode.js ===== */
+.c-exp { position: relative; height: 300vh; background: linear-gradient(180deg, #fff 0%, #eef3f8 18%, #eef3f8 82%, #fff 100%); --e: 0; --lab: 0; }
+.c-exp__stage { position: sticky; top: 64px; min-height: calc(100vh - 64px); display: flex; align-items: center; padding: 28px 0; }
+.c-exp__in { width: 100%; }
+.c-exp__head { max-width: 640px; margin-bottom: 8px; }
+.c-exp__head p:not(.c-kicker) { color: var(--muted); margin: 8px 0 0; }
+.c-exp__fig { position: relative; }
+.ex-svg { display: block; width: 100%; height: auto; max-height: 58vh; overflow: visible; }
+.c-exp__cap { text-align: center; margin: 4px 0 0; font-family: var(--font-head); font-weight: 650; color: #003d74; min-height: 1.5em; }
+.c-exp__cap span { display: inline-block; transition: opacity .3s ease; }
+.c-exp__bar { height: 3px; max-width: 320px; margin: 14px auto 0; background: #d9e2ec; border-radius: 3px; overflow: hidden; }
+.c-exp__bar span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, #003d74, #00cdda); }
+.c-exp__foot { margin: 14px 0 0; display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; color: var(--muted); }
+.c-exp__legend { display: none; }
+/* Bauteile */
+.ex-svg .ex-part { will-change: transform; }
+.ex-cable { fill: none; stroke: #2b3238; stroke-width: 14; stroke-linecap: round; }
+.ex-gland { fill: #3b444c; }
+.ex-metal { fill: #9aa6b2; stroke: #6f7c88; stroke-width: 1.5; }
+.ex-hl { stroke: rgba(255,255,255,.65); stroke-width: 3; stroke-linecap: round; fill: none; }
+.ex-hl--g { stroke: rgba(255,255,255,.8); }
+.ex-pcb { fill: #0b5f73; stroke: #07485a; stroke-width: 1.5; }
+.ex-chip { fill: #10171c; } .ex-chip--s { fill: #3a4650; }
+.ex-trace { stroke: #c9a24a; stroke-width: 2; fill: none; }
+.ex-gold { fill: #d8b25a; }
+.ex-pin { stroke: #b8c2cc; stroke-width: 3; stroke-linecap: round; }
+.ex-mount { fill: #b7c1cb; stroke: #7f8b97; stroke-width: 1.5; }
+.ex-can { fill: #d3dae1; stroke: #7f8b97; stroke-width: 1.5; }
+.ex-led { fill: #7ff4fb; filter: drop-shadow(0 0 6px #00cdda); }
+.ex-glass { fill: rgba(150, 215, 240, .75); stroke: #3f7fa8; stroke-width: 1.5; }
+.ex-powell { fill: rgba(170, 225, 245, .85); stroke: #003d74; stroke-width: 1.8; }
+.ex-tube { stroke: #00264d; stroke-width: 1.5; }
+.ex-tube-hl { stroke: rgba(255,255,255,.35); stroke-width: 6; stroke-linecap: round; }
+.ex-thread path { stroke: rgba(255,255,255,.18); stroke-width: 1.5; }
+.ex-brand { fill: rgba(255,255,255,.85); font: 600 17px/1 var(--font-head, system-ui), system-ui, sans-serif; letter-spacing: .04em; }
+.ex-beam { stroke: #00cdda; stroke-width: 3; filter: drop-shadow(0 0 5px #00cdda); stroke-linecap: round; }
+.ex-fan { opacity: .9; }
+/* Beschriftungen */
+.ex-lab { opacity: clamp(0, calc(var(--lab) * 8 - var(--k)), 1); transition: opacity .2s linear; }
+.ex-lead { stroke: #7f9cbb; stroke-width: 1.4; stroke-dasharray: 3 4; fill: none; }
+.ex-num { fill: #003d74; }
+.ex-numt { fill: #fff; font: 700 15px/1 var(--font-head, system-ui), system-ui, sans-serif; }
+.ex-t { font-family: var(--font-head, system-ui), system-ui, sans-serif; }
+.ex-t1 { fill: #10171c; font-size: 17px; font-weight: 650; }
+.ex-t2 { fill: #5a656e; font-size: 14px; }
+@media (max-width: 699px) {
+  .c-exp { height: 240vh; }
+  .c-exp__stage { top: 56px; min-height: calc(100vh - 56px); }
+  .ex-t, .ex-lead { display: none; }
+  .ex-num { r: 26px; } .ex-numt { font-size: 28px; transform: translateY(5px); }
+  .c-exp__legend { display: grid; gap: 2px 14px; grid-template-columns: 1fr; margin: 10px 0 0; padding-left: 22px; font-size: .82rem; color: var(--muted); opacity: clamp(0, calc(var(--lab) * 2 - .4), 1); }
+  .c-exp__legend b { color: var(--ink, #10171c); }
+}
