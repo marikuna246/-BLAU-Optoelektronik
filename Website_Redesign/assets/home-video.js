@@ -43,3 +43,11 @@
   }
   io.observe(box);
 })();
+
+/* Laser-Szenen: Animation nur, solange die Karte sichtbar ist */
+(function () {
+  var s = document.querySelectorAll(".ls-scene"); if (!s.length) return;
+  if (!("IntersectionObserver" in window)) { s.forEach(function (e) { e.classList.add("is-live"); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); }); }, { threshold: 0.15 });
+  s.forEach(function (e) { io.observe(e); });
+})();

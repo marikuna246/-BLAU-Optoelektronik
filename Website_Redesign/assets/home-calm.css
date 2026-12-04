@@ -241,3 +241,79 @@
 .c-trust.is-count b::after { content: ""; display: block; width: 0; height: 3px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, #003d74, #00a6c1); transition: width 1.6s cubic-bezier(.2,.7,.2,1) .2s; }
 .c-trust.is-count.is-in b::after { width: 36px; }
 @media (prefers-reduced-motion: reduce) { .c-trust.is-count li { transform: none !important; } }
+
+/* ===== Laser-Szenen ("Was unsere Laser leisten") – erzeugt von _build/laser-scenes.js ===== */
+.c-ls__grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .c-ls__grid { grid-template-columns: repeat(3, 1fr); } }
+.c-ls__card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 20px; background: #fff; border: 1px solid var(--calm-line); overflow: hidden; transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
+.c-ls__card:hover { border-color: #c5d1de; transform: translateY(-3px); box-shadow: var(--shadow); color: inherit; }
+.c-ls__fig { background: radial-gradient(120% 90% at 50% 0%, #f7fafd 0%, #e8f0f8 100%); border-bottom: 1px solid var(--calm-line); }
+.ls-svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 290; }
+.c-ls__body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.c-ls__body h3 { font-size: 1.15rem; font-weight: 650; margin: 0; }
+.c-ls__body p { color: var(--muted); font-size: .95rem; margin: 0; }
+.c-ls__card .more { margin-top: auto; padding-top: 12px; font-family: var(--font-head); font-weight: 650; font-size: .92rem; color: var(--navy); display: inline-flex; gap: 6px; align-items: center; }
+.c-ls__card .more svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.c-ls__card:hover .more svg { transform: translateX(3px); }
+/* Flächen */
+.ls-svg polygon, .ls-svg polyline, .ls-svg rect { stroke-linejoin: round; }
+.ls-top { fill: #e2ebf5; stroke: #a9bdd3; stroke-width: .8; }
+.ls-sx { fill: #b3c5d9; stroke: #a9bdd3; stroke-width: .8; }
+.ls-sy { fill: #c8d6e5; stroke: #a9bdd3; stroke-width: .8; }
+.ls-btop { fill: #fff; stroke: #7f9cbb; stroke-width: .8; }
+.ls-by { fill: #8eaacb; stroke: #6f8fb3; stroke-width: .8; }
+.ls-bx { fill: #b6cae1; stroke: #7f9cbb; stroke-width: .8; }
+.ls-body { fill: #003d74; }
+.ls-cap { fill: #1d65a6; }
+.ls-ring { fill: #0b2c50; }
+.ls-ap { fill: #7ff4fb; }
+.ls-lens { fill: #1d65a6; stroke: #0b2c50; stroke-width: 2; }
+.ls-cable { fill: none; stroke: #5a656e; stroke-width: 2.5; stroke-linecap: round; }
+.ls-screen { fill: #10171c; }
+.ls-grid { stroke: rgba(255,255,255,.09); stroke-width: 1; fill: none; }
+.ls-stand { fill: #5a656e; }
+.ls-sight { stroke: #00a6c1; stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .55; fill: none; }
+.ls-mark { stroke: #8aa3be; stroke-width: 1.2; }
+.ls-axis { stroke: #c3d2e2; stroke-width: 1.2; }
+/* Laserlicht */
+.ls-fan { mix-blend-mode: multiply; }
+.ls-glow { fill: none; stroke: #00cdda; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: .55; filter: blur(3px); }
+.ls-beam { fill: none; stroke: #c4fcff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ls-svg .ls-glow { animation: ls-flick 2.4s ease-in-out infinite; }
+@keyframes ls-flick { 0%, 100% { opacity: .45; } 50% { opacity: .8; } }
+/* Szene 1: Linie fährt über das Bauteil, Monitor zeichnet das Profil */
+.ls1-scan { animation: ls1-move 6s ease-in-out infinite alternate; }
+@keyframes ls1-move { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+.ls1-prof { fill: none; stroke: #00cdda; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: ls1-draw 4.8s linear infinite; }
+@keyframes ls1-draw { 0% { stroke-dashoffset: 100; opacity: 1; } 75% { stroke-dashoffset: 0; opacity: 1; } 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.ls1-dot { fill: #c4fcff; animation: ls1-dot 4.8s linear infinite; }
+@keyframes ls1-dot { 0% { transform: translate(24px, 40px); opacity: 1; } 16.7% { transform: translate(56px, 40px); } 27.1% { transform: translate(56px, 60px); } 44.8% { transform: translate(90px, 60px); } 55.2% { transform: translate(90px, 80px); } 75%, 92% { transform: translate(128px, 80px); opacity: 1; } 100% { transform: translate(128px, 80px); opacity: 0; } }
+/* Szene 2: Werkstück gleitet an die Linie, Haken erscheint */
+.ls2-part { animation: ls2-slide 7s cubic-bezier(.45,.05,.25,1) infinite; }
+@keyframes ls2-slide { 0% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 8%, 14% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 46%, 86% { transform: translate(0, 0); opacity: 1; } 96%, 100% { transform: translate(0, 0); opacity: 0; } }
+.ls2-edge { fill: none; stroke: #00cdda; stroke-width: 3.2; stroke-linecap: round; opacity: 0; animation: ls2-edge 7s ease infinite; }
+@keyframes ls2-edge { 0%, 44% { opacity: 0; } 50%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.ls2-ok { opacity: 0; animation: ls2-ok 7s ease infinite; }
+.ls-okc { fill: #00a6c1; }
+.ls-okp { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes ls2-ok { 0%, 48% { opacity: 0; transform: scale(.3); } 54% { opacity: 1; transform: scale(1.15); } 58%, 86% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(1); } }
+/* Szene 3: ohne / mit Powell-Linse */
+.ls3-in { stroke-dasharray: 7 6; animation: ls3-flow .8s linear infinite; }
+@keyframes ls3-flow { to { stroke-dashoffset: -13; } }
+.ls3-lens { fill: rgba(150, 215, 240, .55); stroke: #003d74; stroke-width: 1.6; }
+.ls3-lg, .ls3-lp { stroke-width: 4.5; stroke-linecap: round; }
+.ls3-lp { stroke: #9ff8fd; }
+.ls3-cg { fill: none; stroke: #8a98a6; stroke-width: 2.6; stroke-linejoin: round; }
+.ls3-cp { fill: none; stroke: #00a6c1; stroke-width: 2.8; stroke-linejoin: round; }
+.ls3-t { font: 600 14px/1 var(--font-head, system-ui), system-ui, sans-serif; }
+.ls3-tg { fill: #5a656e; } .ls3-tp { fill: #003d74; }
+.ls3-ag { fill: rgba(138,152,166,.18); } .ls3-ap { fill: rgba(0,166,193,.18); }
+.ls3-fang, .ls3-lg, .ls3-cg, .ls3-tg, .ls3-ag { animation: ls3-a 8s ease-in-out infinite; }
+.ls3-fanp, .ls3-lp, .ls3-cp, .ls3-tp, .ls3-ap { animation: ls3-b 8s ease-in-out infinite; }
+.ls3-lens { animation: ls3-lens 8s ease-in-out infinite; }
+@keyframes ls3-a { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ls3-b { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ls3-lens { 0%, 42% { opacity: .18; } 50%, 92% { opacity: 1; } 100% { opacity: .18; } }
+/* nur laufen, solange sichtbar (home-video.js setzt .is-live) */
+.ls-scene * { animation-play-state: paused !important; }
+.ls-scene.is-live * { animation-play-state: running !important; }
